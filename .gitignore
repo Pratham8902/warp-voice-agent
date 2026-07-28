@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.local
+*.key
+
+# node
+node_modules/
+dist/
+.vercel/
+
+# python
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+
+/logs/*.jsonl
