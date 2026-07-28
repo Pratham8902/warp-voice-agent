@@ -94,9 +94,15 @@ input:focus-visible {
 .status-dot {
   width: 8px;
   height: 8px;
-  background: var(--success);
+  background: #777a72;
   border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(119, 122, 114, 0.13);
+}
+
+.status-dot.connected {
+  background: var(--success);
   box-shadow: 0 0 0 4px rgba(59, 198, 111, 0.13);
+  animation: pulse-dot 1.4s infinite;
 }
 
 .workspace {
@@ -384,6 +390,31 @@ input:focus-visible {
   background: #2a2c27;
 }
 
+.document-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.document-links a {
+  padding: 8px 11px;
+  color: white;
+  background: var(--ink);
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.document-links a:hover {
+  background: var(--signal);
+  transform: translateY(-1px);
+}
+
 .pending {
   display: flex;
   align-items: center;
@@ -446,6 +477,11 @@ input:focus-visible {
   border-radius: 50%;
 }
 
+.voice-state.listening,
+.voice-state.speaking {
+  color: #29804a;
+}
+
 .voice-state.listening {
   color: var(--signal-dark);
 }
@@ -456,8 +492,9 @@ input:focus-visible {
   animation: pulse-dot 1.15s infinite;
 }
 
-.voice-state.transcribing .voice-state-dot,
-.voice-state.thinking .voice-state-dot {
+.voice-state.connecting .voice-state-dot,
+.voice-state.thinking .voice-state-dot,
+.voice-state.checking .voice-state-dot {
   background: #d49b22;
   animation: pulse-dot 1s infinite;
 }
@@ -517,7 +554,9 @@ input:focus-visible {
   opacity: 0.5;
 }
 
-.mic-button.listening {
+.mic-button.listening,
+.mic-button.thinking,
+.mic-button.checking {
   background: var(--ink);
   animation: mic-pulse 1.5s infinite;
 }
@@ -535,6 +574,8 @@ input:focus-visible {
 }
 
 .mic-button.listening .mic-rings,
+.mic-button.thinking .mic-rings,
+.mic-button.checking .mic-rings,
 .mic-button.speaking .mic-rings {
   animation: ring-out 1.4s infinite;
 }

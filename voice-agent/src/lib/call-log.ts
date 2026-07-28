@@ -2,16 +2,35 @@ import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
 export type CallLogRecord = {
-  event: "agent_turn" | "agent_error";
-  provider: string;
-  model: string;
+  event:
+    | "agent_turn"
+    | "agent_error"
+    | "tool_call"
+    | "tool_error"
+    | "live_session"
+    | "live_turn";
+  provider?: string;
+  model?: string;
+  conversationId?: string;
+  callId?: string;
+  sessionStatus?: "started" | "ended" | "error";
   transcript?: {
     user: string;
     assistant: string;
   };
+  interrupted?: boolean;
   tools?: unknown[];
   latencies?: Record<string, number>;
-  error?: string;
+  tool?: string;
+  input?: unknown;
+  output?: unknown;
+  latencyMs?: number;
+  error?:
+    | string
+    | {
+        code: string;
+        message: string;
+      };
 };
 
 const logDirectory = path.join(process.cwd(), "logs");
